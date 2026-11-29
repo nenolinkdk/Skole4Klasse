@@ -186,12 +186,14 @@ function startVerden(id){
     holder.appendChild(wrap);
     document.getElementById("sv").focus();
     var knapper = document.getElementById("knapper");
-    var vink = document.createElement("button");
-    vink.className="btn orange"; vink.style.marginTop="8px"; vink.textContent="💡 Få et vink";
-    vink.onclick = function(){ document.getElementById("vh").innerHTML = "<p class='tagline'>💡 "+o.vink+"</p>"; };
-    knapper.appendChild(vink);
+    knapper.className = "knapperad";
     var b = document.createElement("button");
-    b.className="btn grøn"; b.style.marginLeft="8px"; b.style.marginTop="8px"; b.textContent="Tjek mit svar ✅";
+    b.className="btn grøn"; b.textContent="Tjek mit svar ✅";
+    var vink = document.createElement("button");
+    vink.className="btn orange"; vink.textContent="💡 Få et vink";
+    vink.onclick = function(){ document.getElementById("vh").innerHTML = "<p class='tagline'>💡 "+o.vink+"</p>"; };
+    knapper.appendChild(b);
+    knapper.appendChild(vink);
     b.onclick = function(){
       var gæt = (document.getElementById("sv").value||"").trim().replace(/\s+/g,"");
       var norm = gæt.replace(/,/g,".").toLowerCase();
@@ -221,7 +223,6 @@ function startVerden(id){
         setTimeout(function(){ wrap.remove(); køen.push(o); udestående.push(1); visOpgave(); }, 1600);
       }
     };
-    knapper.appendChild(b);
     var sp = document.createElement("button");
     sp.className="btn grå"; sp.style.marginTop="8px"; sp.style.marginLeft="8px"; sp.textContent="⏭️ Spring over";
     sp.onclick = function(){ wrap.remove(); køen.push(o); visOpgave(); };

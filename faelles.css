@@ -30,6 +30,9 @@ h2.område{color:var(--blå)}
 .btn{border-radius:12px;padding:12px 22px;font-family:inherit;font-weight:bold;font-size:1.05rem;cursor:pointer;color:#fff;text-decoration:none;display:inline-block}
 .btn.grøn{background:var(--grøn)} .btn.blå{background:var(--blå)} .btn.orange{background:var(--orange)} .btn.lilla{background:var(--lilla)} .btn.rød{background:var(--rød)} .btn.grå{background:#8895a7}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+/* knapperække: god luft mellem alle knapper */
+.knapperad{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;align-items:center}
+.knapperad .btn{margin:0 !important}
 .btn:hover:not(:disabled){filter:brightness(1.1)}
 .mulighed{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:12px;border:3px solid #dbe4f0;background:#f7faff;font-family:inherit;font-size:1.05rem;cursor:pointer}
 .mulighed:hover{border-color:var(--blå2)}
