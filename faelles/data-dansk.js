@@ -87,7 +87,23 @@ var STAVNING = [
   {id:"s13",emne:"videnskab",niveau:3,ord:"magnetisme",kategori:"et svært ord fra fysikken",sætn:"Magneter virker ved ___. (Et svært ord – prøv dig frem!)"},
   {id:"s14",emne:"dagligdag",niveau:3,ord:"tandbørste",kategori:"badeværelset og rene tænder",sætn:"Husk at bruge ___ to gange hver dag."},
   {id:"s15",emne:"indkøb",niveau:3,ord:"tilbud",kategori:"penge og priser i butikken",sætn:"I butikken er der ___ på sodavand."},
-  {id:"s16",emne:"dagligdag",niveau:3,ord:"ferie",kategori:"en lang fri periode med lidt skole",sætn:"Om sommeren skal vi på ___ i Norge."}
+  {id:"s16",emne:"dagligdag",niveau:3,ord:"ferie",kategori:"en lang fri periode med lidt skole",sætn:"Om sommeren skal vi på ___ i Norge."},
+  {id:"s17",emne:"natur",niveau:1,ord:"haven",kategori:"et sted lige uden for huset, hvor der vokser planter",sætn:"Vi spiser vores mad i ___ bag huset."},
+  {id:"s18",emne:"natur",niveau:1,ord:"sælen",kategori:"et dyr, der svømmer i havet og soler sig på klipper",sætn:"___ ligger på klippen og soler sig."},
+  {id:"s19",emne:"dagligdag",niveau:1,ord:"lektier",kategori:"noget man laver hjemme efter skole",sætn:"Om eftermiddagen laver jeg mine ___."},
+  {id:"s20",emne:"indkøb",niveau:1,ord:"mælk",kategori:"noget hvidt, man drikker til morgenmaden",sætn:"Husk at købe ___ til morgenmaden."},
+  {id:"s21",emne:"spil",niveau:1,ord:"banen",kategori:"noget i et spil, man bygger og spiller på",sætn:"Vi bygger en ny ___ i Minecraft."},
+  {id:"s22",emne:"videnskab",niveau:1,ord:"solen",kategori:"verdensrummet – noget stort og varmt deroppe",sætn:"Jorden drejer rundt om ___."},
+  {id:"s23",emne:"natur",niveau:2,ord:"regnen",kategori:"vejret – noget vådt, der falder fra skyerne",sætn:"___ siler ned hele eftermiddagen."},
+  {id:"s24",emne:"dagligdag",niveau:2,ord:"tandlægen",kategori:"en person, der hjælper dine tænder",sætn:"Jeg skal til ___ i morgen."},
+  {id:"s25",emne:"indkøb",niveau:2,ord:"penge",kategori:"noget man betaler med i butikken",sætn:"Mormor giver mig ___ til kiosken."},
+  {id:"s26",emne:"videnskab",niveau:2,ord:"forsker",kategori:"et job, hvor man undersøger og finder ud af nye ting",sætn:"En ___ finder ud af mange nye ting."},
+  {id:"s27",emne:"spil",niveau:2,ord:"spillet",kategori:"noget man laver for sjov på skærmen",sætn:"Må jeg være med i ___?"},
+  {id:"s28",emne:"natur",niveau:2,ord:"vinden",kategori:"vejret – noget man kan mærke, men ikke se",sætn:"___ tager fat i dragen, så den flyver op."},
+  {id:"s29",emne:"dagligdag",niveau:3,ord:"tøj",kategori:"noget man tager på kroppen",sætn:"Om vinteren skal man have varmt ___ på."},
+  {id:"s30",emne:"videnskab",niveau:3,ord:"molekyler",kategori:"noget helt småt, alt er bygget af",sætn:"Alt omkring os er bygget af små ___."},
+  {id:"s31",emne:"indkøb",niveau:3,ord:"kvittering",kategori:"papiret fra kassen, der viser hvad man har købt",sætn:"Gem ___ fra butikken, hvis du vil bytte varen."},
+  {id:"s32",emne:"dagligdag",niveau:3,ord:"fritiden",kategori:"tiden, hvor man ikke er i skole",sætn:"I ___ spiller jeg fodbold med min ven."}
 ];
 
 /* ---- STORE/SMÅ BOGSTAVER ---- */
@@ -153,7 +169,15 @@ var SYNONYM = [
  {id:"y45",emne:"natur",niveau:3,type:"skriv",ord:"vokse",svar:["gro","være i vækst","vokse"],sætn:"Planterne vokser hurtigt om sommeren."},
  {id:"y46",emne:"spil",niveau:3,type:"skriv",ord:"tabe",svar:["miste","komme til kort","tabe"],sætn:"Vi tabte kampen i sidste sekund."},
  {id:"y47",emne:"dagligdag",niveau:3,type:"vælg",ord:"ødelægge",svar:["smadre"],muligheder:["reparere","smadre","bygge","vaske"],sætn:"Nogle ødelagde sandkassen om natten."},
- {id:"y48",emne:"indkøb",niveau:3,type:"vælg",ord:"genbrug",svar:["genanvendelse"],muligheder:["genanvendelse","affald","spild","indpakning"],sætn:"Genbrug er godt for miljøet."}
+ {id:"y48",emne:"indkøb",niveau:3,type:"vælg",ord:"genbrug",svar:["genanvendelse"],muligheder:["genanvendelse","affald","spild","indpakning"],sætn:"Genbrug er godt for miljøet."},
+ {id:"y49",emne:"dagligdag",niveau:1,type:"vælg",ord:"træt",svar:["sløj"],muligheder:["sløj","væk","glad","hurtig"],sætn:"Efter lang tur var jeg meget træt."},
+ {id:"y50",emne:"natur",niveau:1,type:"vælg",ord:"varm",svar:["hed"],muligheder:["hed","kold","blød","stille"],sætn:"Kakaoen var stadig varm."},
+ {id:"y51",emne:"spil",niveau:2,type:"vælg",ord:"modstander",svar:["rival"],muligheder:["rival","holdkammerat","dommer","træner"],sætn:"Min modstander i spillet var rigtig dygtig."},
+ {id:"y52",emne:"videnskab",niveau:2,type:"vælg",ord:"opdage",svar:["finde"],muligheder:["finde","gemme","glemme","måle"],sætn:"Forskerne ville opdage noget nyt om rummet."},
+ {id:"y53",emne:"dagligdag",niveau:2,type:"skriv",ord:"hjælpe",svar:["assistere","give en hånd","støtte","hjælpe"],sætn:"Jeg vil gerne hjælpe mor med maden."},
+ {id:"y54",emne:"indkøb",niveau:3,type:"vælg",ord:"købe",svar:["anskaffe"],muligheder:["anskaffe","sælge","smide","låne"],sætn:"Vi skulle købe brød til morgenmaden."},
+ {id:"y55",emne:"natur",niveau:3,type:"skriv",ord:"isende",svar:["bidende kold","frysende","isende"],sætn:"Vinden udenfor var isende kold."},
+ {id:"y56",emne:"videnskab",niveau:3,type:"vælg",ord:"nøjagtig",svar:["præcis"],muligheder:["præcis","forkert","gættet","mystisk"],sætn:"Uret viser den helt nøjagtige tid."}
 ];
 
 /* ---- KREATIV SKRIVNING ---- */

@@ -88,7 +88,7 @@ if(overlay){ overlay.addEventListener("click", function(e){ if(e.target===overla
 
 /* ---- "For svært?"-knap: forklaring til afsnittet ---- */
 function svaerKnap(nøgle){
-  return "<button class='btn orange' style='padding:6px 14px;font-size:.85rem;margin-top:8px' onclick='visHjælp(\""+nøgle+"\")'>❓ For svært?</button>";
+  return "<button class='btn orange' onclick='visHjælp(\""+nøgle+"\")'>❓ For svært?</button>";
 }
 function visHjælp(nøgle){
   var h = HJAELP[nøgle];
