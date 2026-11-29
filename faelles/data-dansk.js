@@ -72,22 +72,22 @@ var LAESNING = [
 
 /* ---- STAVNING ---- */
 var STAVNING = [
-  {id:"s1",emne:"natur",niveau:1,ord:"søster",sætn:"Min ___ hedder Ida."},
-  {id:"s2",emne:"natur",niveau:1,ord:"skoven",sætn:"Der bor ræve i ___."},
-  {id:"s3",emne:"spil",niveau:1,ord:"bygge",sætn:"Vi skal ___ et hus i Minecraft."},
-  {id:"s4",emne:"dagligdag",niveau:1,ord:"skolen",sætn:"Jeg cykler til ___ hver dag."},
-  {id:"s5",emne:"indkøb",niveau:1,ord:"brød",sætn:"Køber du ___ i butikken?"},
-  {id:"s6",emne:"indkøb",niveau:1,ord:"kassen",sætn:"Vi betaler i ___."},
-  {id:"s7",emne:"videnskab",niveau:1,ord:"planet",sætn:"Jorden er en ___."},
-  {id:"s8",emne:"spil",niveau:1,ord:"skærmen",sætn:"Min far siger: sluk for ___ nu!"},
-  {id:"s9",emne:"videnskab",niveau:2,ord:"forsøg",sætn:"Vi laver et ___ i natur/teknik."},
-  {id:"s10",emne:"spil",niveau:2,ord:"diamanter",sætn:"I Minecraft kan man grave efter ___. (Ordet står i flertal.)"},
-  {id:"s11",emne:"natur",niveau:2,ord:"solskin",sætn:"I dag er der ___ og varme."},
-  {id:"s12",emne:"dagligdag",niveau:2,ord:"cykel",sætn:"Min ___ har en ringeklokke."},
-  {id:"s13",emne:"videnskab",niveau:3,ord:"magnetisme",sætn:"Magneter virker ved ___. (Et svært ord – prøv dig frem!)"},
-  {id:"s14",emne:"dagligdag",niveau:3,ord:"tandbørste",sætn:"Husk at bruge ___ to gange hver dag."},
-  {id:"s15",emne:"indkøb",niveau:3,ord:"tilbud",sætn:"I butikken er der ___ på sodavand."},
-  {id:"s16",emne:"dagligdag",niveau:3,ord:"ferie",sætn:"Om sommeren skal vi på ___ i Norge."}
+  {id:"s1",emne:"natur",niveau:1,ord:"søster",kategori:"familien",sætn:"Min ___ hedder Ida."},
+  {id:"s2",emne:"natur",niveau:1,ord:"skoven",kategori:"naturen",sætn:"Der bor ræve i ___."},
+  {id:"s3",emne:"spil",niveau:1,ord:"bygge",kategori:"noget man gør med sine hænder",sætn:"Vi skal ___ et hus i Minecraft."},
+  {id:"s4",emne:"dagligdag",niveau:1,ord:"skolen",kategori:"et sted, hvor man lærer ting",sætn:"Jeg cykler til ___ hver dag."},
+  {id:"s5",emne:"indkøb",niveau:1,ord:"brød",kategori:"mad – noget man kan spise",sætn:"Køber du ___ i butikken?"},
+  {id:"s6",emne:"indkøb",niveau:1,ord:"kassen",kategori:"et sted i supermarkedet",sætn:"Vi betaler i ___."},
+  {id:"s7",emne:"videnskab",niveau:1,ord:"planet",kategori:"verdensrummet",sætn:"Jorden er en ___."},
+  {id:"s8",emne:"spil",niveau:1,ord:"skærmen",kategori:"noget man kigger på, når man spiller eller ser noget",sætn:"Min far siger: sluk for ___ nu!"},
+  {id:"s9",emne:"videnskab",niveau:2,ord:"forsøg",kategori:"noget man laver i natur/teknik",sætn:"Vi laver et ___ i natur/teknik."},
+  {id:"s10",emne:"spil",niveau:2,ord:"diamanter",kategori:"en ting i Minecraft",sætn:"I Minecraft kan man grave efter ___. (Ordet står i flertal.)"},
+  {id:"s11",emne:"natur",niveau:2,ord:"solskin",kategori:"vejret",sætn:"I dag er der ___ og varme."},
+  {id:"s12",emne:"dagligdag",niveau:2,ord:"cykel",kategori:"noget med hjul, man kan køre på",sætn:"Min ___ har en ringeklokke."},
+  {id:"s13",emne:"videnskab",niveau:3,ord:"magnetisme",kategori:"et svært ord fra fysikken",sætn:"Magneter virker ved ___. (Et svært ord – prøv dig frem!)"},
+  {id:"s14",emne:"dagligdag",niveau:3,ord:"tandbørste",kategori:"badeværelset og rene tænder",sætn:"Husk at bruge ___ to gange hver dag."},
+  {id:"s15",emne:"indkøb",niveau:3,ord:"tilbud",kategori:"penge og priser i butikken",sætn:"I butikken er der ___ på sodavand."},
+  {id:"s16",emne:"dagligdag",niveau:3,ord:"ferie",kategori:"en lang fri periode med lidt skole",sætn:"Om sommeren skal vi på ___ i Norge."}
 ];
 
 /* ---- STORE/SMÅ BOGSTAVER ---- */

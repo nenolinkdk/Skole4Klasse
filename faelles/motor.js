@@ -96,13 +96,22 @@ function visHjælp(nøgle){
   vis((h.ikon||"❓")+" "+h.titel, h.html);
 }
 
+/* laver et element af en HTML-knap-streng (så den kan appendes uden at ødelægge andre knappers klik) */
+function knapEl(html){
+  var d = document.createElement("span");
+  d.innerHTML = html;
+  return d;
+}
+
 /* ---- "Spring over" + "Vis svaret": man kan ALTID komme videre ---- */
 function tilføjSpringOver(container, område, o, næste, fbEl, svarTekst, lås){
   var dummy = {className:"", innerHTML:""};
+  var rad = document.createElement("div");
+  rad.className = "knapperad";
   var sp = document.createElement("button");
-  sp.className="btn grå"; sp.style.marginTop="10px"; sp.textContent="⏭️ Spring over";
+  sp.className="btn grå"; sp.textContent="⏭️ Spring over";
   var vs = document.createElement("button");
-  vs.className="btn orange"; vs.style.marginTop="10px"; vs.style.marginLeft="8px"; vs.textContent="🏳️ Vis svaret";
+  vs.className="btn orange"; vs.textContent="🏳️ Vis svaret";
   var færdig = false;
   function slut(vis){
     if(færdig) return; færdig=true;
@@ -117,29 +126,36 @@ function tilføjSpringOver(container, område, o, næste, fbEl, svarTekst, lås)
     if(lås) lås.disabled = true;
     sp.disabled = true; vs.disabled = true;
     var v = document.createElement("button");
-    v.className="btn blå"; v.style.marginTop="10px"; v.style.marginLeft="8px"; v.textContent="Videre ➡️";
+    v.className="btn blå"; v.textContent="Videre ➡️";
     v.onclick = næste;
-    container.appendChild(v);
+    rad.appendChild(v);
   }
   sp.onclick=function(){ slut(false); };
   vs.onclick=function(){ slut(true); };
-  container.appendChild(sp);
-  container.appendChild(vs);
+  rad.appendChild(sp);
+  rad.appendChild(vs);
+  container.appendChild(rad);
 }
 
 /* ---- "Hjælp mig med ordet": hints uden at afsløre hele svaret ---- */
 function tilføjHint(container, o, slags, valgKnapper){
+  var rad = document.createElement("div");
+  rad.className = "knapperad";
   var dv = document.createElement("div");
-  dv.style.marginTop="8px";
+  dv.style.width="100%";
   var h = document.createElement("button");
-  h.className="btn orange"; h.style.marginTop="8px"; h.style.marginLeft="8px"; h.textContent="💡 Hjælp mig med ordet";
+  h.className="btn orange"; h.textContent="💡 Hjælp mig med ordet";
   var trin = 0;
   h.onclick = function(){
     trin++;
     if(slags==="ord"){
-      /* stavning: først bogstav+længde, derefter halvt ord */
+      /* stavning: 1) kategori, 2) bogstav+længde, 3) halvt ord */
       var mål = String(o.led||o.ord||"").toLowerCase();
-      if(trin===1){
+      var sidste = 1 + (o.kategori? 1:0) + 1; /* sidste trin = halvt ord */
+      if(o.kategori && trin===1){
+        dv.innerHTML = "<p class='tagline'>💡 Ordet har med <b>"+o.kategori+"</b> at gøre.</p>";
+        h.textContent = "💡 Et hint mere";
+      } else if(trin<sidste){
         dv.innerHTML = "<p class='tagline'>💡 Ordet starter med „"+mål.charAt(0)+"“ og har "+mål.length+" bogstaver.</p>";
         h.textContent = "💡 Et hint mere";
       } else {
@@ -185,8 +201,9 @@ function tilføjHint(container, o, slags, valgKnapper){
       }
     }
   };
-  container.appendChild(h);
-  container.appendChild(dv);
+  rad.appendChild(h);
+  rad.appendChild(dv);
+  container.appendChild(rad);
 }
 
 /* ---- mastering-motor: 3 rigtige i træk = mestret; fejl gentages ---- */
@@ -328,9 +345,9 @@ function visRegning(o,holder,næste){
     b.disabled=true;
   };
   var knapper = document.getElementById("knapper");
-  knapper.appendChild(document.createElement("br"));
-  knapper.appendChild(vink);
+  knapper.className = "knapperad";
   knapper.appendChild(b);
+  knapper.appendChild(vink);
   tilføjSpringOver(knapper, "matematik", o, næste, document.getElementById("fb"), o.svar[0]+" (vink: "+o.vink+")", b);
 }
 
@@ -340,8 +357,7 @@ function visQuiz(o,holder,næste){
     "<h3 style='margin-top:0'>🤖 "+o.titel+"</h3>"+
     "<div class='læsetekst'>"+o.tekst+"</div>"+
     "<p style='font-size:1.1rem'><b>"+o.spørgsmål+"</b></p>"+
-    "<div id='valg'></div><div class='feedback' id='fb'></div><div id='fk'></div>"+
-    svaerKnap("ai")+"</div>";
+    "<div id='valg'></div><div class='feedback' id='fb'></div><div id='fk'></div></div>";
   var gjort=false;
   o.muligheder.forEach(function(m){
     var btn=document.createElement("button");
@@ -361,7 +377,9 @@ function visQuiz(o,holder,næste){
     };
     document.getElementById("valg").appendChild(btn);
   });
-  tilføjSpringOver(document.getElementById("valg"), "ai", o, næste, document.getElementById("fb"), o.svar.join(" / "), null);
+  var valgAI = document.getElementById("valg");
+  tilføjSpringOver(valgAI, "ai", o, næste, document.getElementById("fb"), o.svar.join(" / "), null);
+  valgAI.appendChild(knapEl(svaerKnap("ai")));
 }
 function færdig(område,holder){
   holder.innerHTML = "<div class='kasse' style='text-align:center;background:linear-gradient(135deg,#fff9e6,#e6f9ec)'>"+
@@ -378,7 +396,7 @@ function visLæsning(o,holder,næste,område){
   holder.innerHTML = "<div class='kasse'>"+
     "<h3>📖 "+o.titel+" <span class='lvlbadge'>"+(område==="nyheder"? "📰 Nyhed" : EMNE[o.emne])+"</span></h3>"+
     "<div class='læsetekst'>"+o.tekst+"</div>"+
-    "<div id='spm'></div>"+svaerKnap(område)+"</div>";
+    "<div id='spm'></div></div>";
   var spmEl = document.getElementById("spm");
   o.spm.forEach(function(sp,i){
     var d = document.createElement("div");
@@ -417,9 +435,13 @@ function visLæsning(o,holder,næste,område){
     spmEl.appendChild(videre);
     b.disabled=true;
   };
-  spmEl.appendChild(b);
-  tilføjSpringOver(spmEl, område, o, næste, document.getElementById("f0"),
+  var kr = document.createElement("div");
+  kr.className = "knapperad";
+  kr.appendChild(b);
+  spmEl.appendChild(kr);
+  tilføjSpringOver(kr, område, o, næste, document.getElementById("f0"),
     o.spm.map(function(sp){ return sp.svar[0]; }).join(" · "), b);
+  kr.appendChild(knapEl(svaerKnap(område)));
 }
 
 /* ============ STAVNING ============ */
@@ -428,7 +450,7 @@ function visStavning(o,holder,næste){
     "<h3>✏️ Stav ordet rigtigt <span class='lvlbadge'>"+EMNE[o.emne]+"</span></h3>"+
     "<p style='font-size:1.15rem'>"+o.sætn.replace("___","<b>____</b>")+"</p>"+
     "<input class='tekst' id='gæt' placeholder='Skriv ordet, der mangler…' autocomplete='off'>"+
-    "<div class='feedback' id='fb'></div>"+svaerKnap("stavning")+"</div>";
+    "<div class='feedback' id='fb'></div><div id='knapper'></div></div>";
   var gæt = document.getElementById("gæt");
   gæt.focus();
   var b=document.createElement("button"); b.className="btn grøn"; b.style.marginTop="10px"; b.textContent="Tjek ✅";
@@ -454,9 +476,12 @@ function visStavning(o,holder,næste){
   }
   b.onclick=tjek;
   gæt.addEventListener("keydown",function(e){ if(e.key==="Enter") tjek(); });
-  holder.firstChild.appendChild(b);
-  tilføjSpringOver(holder.firstChild, "stavning", o, næste, document.getElementById("fb"), (o.led||o.ord), b);
-  tilføjHint(holder.firstChild, o, "ord");
+  var kr = document.getElementById("knapper");
+  kr.className = "knapperad";
+  kr.appendChild(b);
+  tilføjSpringOver(kr, "stavning", o, næste, document.getElementById("fb"), (o.led||o.ord), b);
+  tilføjHint(kr, o, "ord");
+  kr.appendChild(knapEl(svaerKnap("stavning")));
 }
 
 /* ============ STORE/SMÅ BOGSTAVER ============ */
@@ -466,7 +491,7 @@ function visBogstaver(o,holder,næste){
     "<p>Her er en tekst, hvor nogle bogstaver er <b>for små</b>. Skriv teksten helt rigtigt i feltet.</p>"+
     "<div class='læsetekst' style='border-color:#6cc4f2'>"+o.fejl+"</div>"+
     "<input class='tekst' id='gæt' style='margin-top:12px' placeholder='Skriv teksten rigtigt her…'>"+
-    "<div class='feedback' id='fb'></div>"+svaerKnap("bogstaver")+"</div>";
+    "<div class='feedback' id='fb'></div><div id='knapper'></div></div>";
   var gæt=document.getElementById("gæt"); gæt.focus();
   var b=document.createElement("button"); b.className="btn grøn"; b.style.marginTop="10px"; b.textContent="Tjek ✅";
   function tjek(){
@@ -491,9 +516,12 @@ function visBogstaver(o,holder,næste){
   }
   b.onclick=tjek;
   gæt.addEventListener("keydown",function(e){ if(e.key==="Enter") tjek(); });
-  holder.firstChild.appendChild(b);
-  tilføjSpringOver(holder.firstChild, "bogstaver", o, næste, document.getElementById("fb"), o.svar, b);
-  tilføjHint(holder.firstChild, o, "regel");
+  var kr = document.getElementById("knapper");
+  kr.className = "knapperad";
+  kr.appendChild(b);
+  tilføjSpringOver(kr, "bogstaver", o, næste, document.getElementById("fb"), o.svar, b);
+  tilføjHint(kr, o, "regel");
+  kr.appendChild(knapEl(svaerKnap("bogstaver")));
 }
 
 /* ============ SYNONYMER ============ */
@@ -503,14 +531,13 @@ function visSynonym(o,holder,næste){
     holder.innerHTML = "<div class='kasse'>"+
       "<h3>💬 Hvilket ord hører IKKE hjemme? <span class='lvlbadge'>"+EMNE[o.emne]+"</span></h3>"+
       "<p>"+o.sætn+"<br>Næsten alle ordene i listen betyder næsten det samme, men <b>ét ord</b> betyder noget helt andet. Klik på det ord, der <b>ikke</b> hører til!</p>"+
-      "<div id='valg'></div><div class='feedback' id='fb'></div>"+svaerKnap("synonym")+"</div>";
+      "<div id='valg'></div><div class='feedback' id='fb'></div></div>";
     } else if(type==="skriv"){
     holder.innerHTML = "<div class='kasse'>"+
       "<h3>💬 Skriv selv et synonym <span class='lvlbadge'>"+EMNE[o.emne]+"</span></h3>"+
       "<p style='font-size:1.1rem'>Sætningen er: <i>“"+o.sætn+"”</i><br>"+
       "Skriv ét ord, der betyder næsten det samme som <b>"+o.ord+"</b>. Der er flere rigtige svar!</p>"+
-      "<input class='tekst' id='syn-svar' placeholder='Skriv dit ord her…'><div class='feedback' id='fb'></div><div id='vh'></div>"+
-      svaerKnap("synonym")+"</div>";
+      "<input class='tekst' id='syn-svar' placeholder='Skriv dit ord her…'><div class='feedback' id='fb'></div><div id='vh'></div></div>";
     var bs=document.createElement("button");
     bs.className="btn grøn"; bs.style.marginTop="8px"; bs.textContent="Tjek mit ord ✅";
     bs.onclick=function(){
@@ -525,16 +552,19 @@ function visSynonym(o,holder,næste){
       var v2=document.createElement("button"); v2.className="btn blå"; v2.style.marginTop="10px"; v2.style.marginLeft="8px"; v2.textContent="Næste ord ➡️"; v2.onclick=næste;
       document.getElementById("vh").appendChild(v2);
     };
-    document.getElementById("vh").appendChild(bs);
-    tilføjSpringOver(document.getElementById("vh"), "synonym", o, næste, document.getElementById("fb"), o.svar.slice(0,3).join(" eller "), bs);
-    tilføjHint(document.getElementById("vh"), o, "synskriv");
+    var vh = document.getElementById("vh");
+    vh.className = "knapperad";
+    vh.appendChild(bs);
+    tilføjSpringOver(vh, "synonym", o, næste, document.getElementById("fb"), o.svar.slice(0,3).join(" eller "), bs);
+    tilføjHint(vh, o, "synskriv");
+    vh.appendChild(knapEl(svaerKnap("synonym")));
     return;
   } else {
     holder.innerHTML = "<div class='kasse'>"+
       "<h3>💬 Kan man sige det i stedet? <span class='lvlbadge'>"+EMNE[o.emne]+"</span></h3>"+
       "<p style='font-size:1.1rem'>Sætningen er: <i>“"+o.sætn+"”</i><br>"+
       "Find ordet i listen, der betyder næsten det samme som <b>"+o.ord+"</b>. Klik på ét!</p>"+
-      "<div id='valg'></div><div class='feedback' id='fb'></div>"+svaerKnap("synonym")+"</div>";
+      "<div id='valg'></div><div class='feedback' id='fb'></div></div>";
   }
   var valg=document.getElementById("valg");
   var muligheder=o.muligheder.slice().sort(function(){return Math.random()-0.5;});
@@ -571,6 +601,7 @@ function visSynonym(o,holder,næste){
   });
   tilføjSpringOver(valg, "synonym", o, næste, document.getElementById("fb"), o.svar.join(" / "), null);
   tilføjHint(valg, o, "synvalg", valgKnapper);
+  valg.appendChild(knapEl(svaerKnap("synonym")));
 }
 
 /* ============ DOWNLOAD (gem til fil) ============ */
