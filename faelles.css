@@ -9,7 +9,7 @@ body{margin:0;font-family:var(--font);background:linear-gradient(160deg,#eaf6ff,
 header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,var(--blå),var(--lilla));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 8px rgba(0,0,0,.18);flex-wrap:wrap}
 header h1{font-size:1.2rem;margin:0;flex:1;white-space:nowrap}
 .pill{background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;font-weight:bold;display:flex;gap:6px;align-items:center}
-#btn-status,#btn-foraelder,.btn{cursor:pointer;border:none;border-radius:12px;padding:10px 16px;font-family:inherit;font-weight:bold;font-size:.95rem}
+#btn-status,#btn-foraelder,.btn{cursor:pointer;border:none;border-radius:12px;padding:10px 16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:bold;font-size:.95rem}
 #btn-status{background:var(--gul);color:var(--mørk);border-radius:999px}
 #btn-foraelder{background:#fff;color:var(--mørk);border-radius:999px}
 #btn-status:hover{background:#ffe680}#btn-foraelder:hover{background:#e8e8e8}
@@ -27,13 +27,13 @@ h2.område{color:var(--blå)}
 .emnevalg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
 .emne{border:none;background:#e3ecff;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:bold;color:var(--mørk)}
 .emne.valgt{background:var(--orange);color:#fff}
-.btn{border-radius:12px;padding:12px 22px;font-family:inherit;font-weight:bold;font-size:1.05rem;cursor:pointer;color:#fff;text-decoration:none;display:inline-block}
+.btn{border-radius:12px;padding:12px 22px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:bold;font-size:1.05rem;cursor:pointer;color:#fff;text-decoration:none;display:inline-block}
 .btn.grøn{background:var(--grøn)} .btn.blå{background:var(--blå)} .btn.orange{background:var(--orange)} .btn.lilla{background:var(--lilla)} .btn.rød{background:var(--rød)} .btn.grå{background:#8895a7}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-/* knapperække: god luft, ens størrelse, alt på linje */
-.knapperad{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;align-items:stretch}
-.knapperad .btn{margin:0 !important;flex:1 1 auto;min-width:180px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:12px 22px !important;font-size:1.05rem !important;white-space:nowrap}
-.knapperad>span{display:flex;flex:1 1 auto}
+/* knapperække: god luft, ens små knapper på linje */
+.knapperad{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:stretch}
+.knapperad .btn{margin:0 !important;flex:0 1 auto;min-width:110px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;padding:7px 14px !important;font-size:.9rem !important;white-space:nowrap}
+.knapperad>span{display:flex;flex:0 1 auto}
 .knapperad>span .btn{width:100%}
 .btn:hover:not(:disabled){filter:brightness(1.1)}
 .mulighed{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:12px;border:3px solid #dbe4f0;background:#f7faff;font-family:inherit;font-size:1.05rem;cursor:pointer}
