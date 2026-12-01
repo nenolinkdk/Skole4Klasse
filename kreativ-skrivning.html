@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Kreativ skrivning – Skriv &amp; Lær</title>
-<link rel="stylesheet" href="faelles.css?v=5" />
+<link rel="stylesheet" href="faelles.css?v=6" />
 </head>
 <body>
 <header>
@@ -19,8 +19,8 @@
 <div class="hoved" id="app"></div>
 <div class="overlay" id="overlay"><div class="indhold" id="overlay-indhold"></div></div>
 
-<script src="faelles/data-dansk.js?v=5"></script>
-<script src="faelles/motor.js?v=5"></script>
+<script src="faelles/data-dansk.js?v=6"></script>
+<script src="faelles/motor.js?v=6"></script>
 <script>
 "use strict";
 function startKreativ(){
@@ -34,9 +34,11 @@ function startKreativ(){
     "<div class='emnevalg'>"+k.ordbank.map(function(w){return "<button class='emne' data-ord='"+w+"'>"+w+"</button>";}).join("")+"</div>"+
     "<textarea class='tekst' id='historie' placeholder=\"Der var engang…\"></textarea>"+
     "<p id='taeller' class='tagline'>0 ord</p>"+
-    "<button class='btn grøn' id='Tjek' style='margin-top:10px'>Gem i min historiebog 📚</button>"+
-    "<button class='btn lilla' id='NyOpgave' style='margin-left:8px'>Ny opgave 🎲</button>"+
+    "<div class='knapperad'>"+
+    "<button class='btn grøn' id='Tjek'>Gem i min historiebog 📚</button>"+
+    "<button class='btn lilla' id='NyOpgave'>Ny opgave 🎲</button>"+
     svaerKnap("kreativ")+
+    "</div>"+
     "<div class='feedback' id='fb'></div>"+
     "<p class='tagline'>💡 Skrivetips: Start med \u201CDer var engang…\u201D, eller dyk lige ind i noget spændende. En historie har en begyndelse, en midte med et problem, og en afslutning, hvor problemet bliver løst (eller næsten!).</p>"+
   "</div>";

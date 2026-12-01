@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tegneserie-bobler – Skriv &amp; Lær</title>
-<link rel="stylesheet" href="faelles.css?v=5" />
+<link rel="stylesheet" href="faelles.css?v=6" />
 </head>
 <body>
 <header>
@@ -19,8 +19,8 @@
 <div class="hoved" id="app"></div>
 <div class="overlay" id="overlay"><div class="indhold" id="overlay-indhold"></div></div>
 
-<script src="faelles/data-dansk.js?v=5"></script>
-<script src="faelles/motor.js?v=5"></script>
+<script src="faelles/data-dansk.js?v=6"></script>
+<script src="faelles/motor.js?v=6"></script>
 <script>
 "use strict";
 function tegnScene(scene){
@@ -77,9 +77,11 @@ function startSerie(){
       "<div class='bobbel' style='right:8px;bottom:8px;width:180px;height:70px'><input class='boble-input' id='b2' placeholder='Hvad siger dernede?' value=\""+s.start2.replace(/"/g,"&quot;")+"\"></div>"+
     "</div>"+
     "<p class='tagline'>✍️ Boblerne er næsten tomme – højst ét startord i forvejen. Skriv selv resten: Hvad siger <b>"+s.figur1+"</b> (øverst) og <b>"+s.figur2+"</b> (nederst)? Startordet må du bygge videre på eller skrive om. Brug din fantasi!</p>"+
+    "<div class='knapperad'>"+
     "<button class='btn grøn' id='gemSerie'>Gem min tegneserie 🎨</button>"+
-    "<button class='btn lilla' id='nySerie' style='margin-left:8px'>Ny tegneserie 🎲</button>"+
+    "<button class='btn lilla' id='nySerie'>Ny tegneserie 🎲</button>"+
     svaerKnap("serie")+
+    "</div>"+
     "<div class='feedback' id='fb'></div>"+
   "</div>";
   document.getElementById("nySerie").onclick=startSerie;

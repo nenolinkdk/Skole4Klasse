@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Nyheder for børn – Skriv &amp; Lær</title>
-<link rel="stylesheet" href="faelles.css?v=5" />
+<link rel="stylesheet" href="faelles.css?v=6" />
 </head>
 <body>
 <header>
@@ -19,9 +19,9 @@
 <div class="hoved" id="app"></div>
 <div class="overlay" id="overlay"><div class="indhold" id="overlay-indhold"></div></div>
 
-<script src="faelles/data-dansk.js?v=5"></script>
-<script src="faelles/data-andet.js?v=5"></script>
-<script src="faelles/motor.js?v=5"></script>
+<script src="faelles/data-dansk.js?v=6"></script>
+<script src="faelles/data-andet.js?v=6"></script>
+<script src="faelles/motor.js?v=6"></script>
 <script>
 "use strict";
 /* Nyheder-siden: læseforståelse + fake news-detektor */
@@ -31,10 +31,10 @@ function visForsideNyheder(){
    "<p>Vælg, hvad du vil træne:</p>"+
    "<div class='emnevalg'>"+
    "<button class='btn grøn' id='mode-laes'>📖 Læs rigtige nyheder (forstå dem og svar)</button>"+
-   "<button class='btn orange' id='mode-detekt'>🕵️ Detektør: ægte nyhed eller fake news?</button>"+
+   "<button class='btn orange' id='mode-detekt'>🕵️ Detektiv: ægte nyhed eller fake news?</button>"+
    "</div><div style='margin-top:14px' id='indhold'></div>";
   document.getElementById("mode-laes").onclick = startLæsning;
-  document.getElementById("mode-detekt").onclick = startDetektør;
+  document.getElementById("mode-detekt").onclick = startDetektiv;
 }
 function startLæsning(){
   document.getElementById("indhold").innerHTML = "";
@@ -43,19 +43,19 @@ function startLæsning(){
   app.appendChild(holder);
   kørRunde("nyheder", holder);
 }
-function startDetektør(){
+function startDetektiv(){
   var holder = document.getElementById("indhold");
   var liste = FAKTA.slice().sort(function(){ return Math.random()-0.5; });
   var idx = 0;
   function visSag(){
     if(idx >= liste.length){
-      holder.innerHTML = "<div class='kasse' style='text-align:center'><h2>🕵️ Detektør-tur færdig!</h2>"+
+      holder.innerHTML = "<div class='kasse' style='text-align:center'><h2>🕵️ Detektiv-tur færdig!</h2>"+
         "<p>Du har gennemset alle "+liste.length+" sager. Prøv en ny tur – rækkefølgen er blandet hver gang.</p>"+
-        "<button class='btn grøn' onclick='startDetektør()'>🔎 Ny detektør-tur</button></div>";
+        "<button class='btn grøn' onclick='startDetektiv()'>🔎 Ny detektiv-tur</button></div>";
       return;
     }
     var f = liste[idx++];
-    holder.innerHTML = "<h2 class='område'>🕵️ Nyheds-detektøren</h2>"+
+    holder.innerHTML = "<h2 class='område'>🕵️ Nyhedsdetektiven</h2>"+
      "<div class='kasse'>"+
       "<h3>Sag "+idx+" af "+liste.length+": "+f.titel+"</h3>"+
       "<div class='læsetekst'>"+f.tekst+"</div>"+
