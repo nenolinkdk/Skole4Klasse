@@ -129,6 +129,7 @@ function tilføjSpringOver(container, område, o, næste, fbEl, svarTekst, lås)
     v.className="btn blå"; v.textContent="Videre ➡️";
     v.onclick = næste;
     rad.appendChild(v);
+    if(typeof v.scrollIntoView === "function"){ try{ v.scrollIntoView({block:"nearest"}); }catch(e){} }
   }
   sp.onclick=function(){ slut(false); };
   vs.onclick=function(){ slut(true); };
@@ -149,13 +150,9 @@ function tilføjHint(container, o, slags, valgKnapper){
   h.onclick = function(){
     trin++;
     if(slags==="ord"){
-      /* stavning: 1) kategori, 2) bogstav+længde, 3) halvt ord */
+      /* stavning: 1) bogstav+længde, 2) halvt ord (kategorien står allerede i opgaven) */
       var mål = String(o.led||o.ord||"").toLowerCase();
-      var sidste = 1 + (o.kategori? 1:0) + 1; /* sidste trin = halvt ord */
-      if(o.kategori && trin===1){
-        dv.innerHTML = "<p class='tagline'>💡 Ordet har med <b>"+o.kategori+"</b> at gøre.</p>";
-        h.textContent = "💡 Et hint mere";
-      } else if(trin<sidste){
+      if(trin===1){
         dv.innerHTML = "<p class='tagline'>💡 Ordet starter med „"+mål.charAt(0)+"“ og har "+mål.length+" bogstaver.</p>";
         h.textContent = "💡 Et hint mere";
       } else {
@@ -448,6 +445,7 @@ function visLæsning(o,holder,næste,område){
 function visStavning(o,holder,næste){
   holder.innerHTML = "<div class='kasse'>"+
     "<h3>✏️ Stav ordet rigtigt <span class='lvlbadge'>"+EMNE[o.emne]+"</span></h3>"+
+    (o.kategori? "<p class='tagline'>Kategorien er: <b>"+o.kategori+"</b></p>" : "")+
     "<p style='font-size:1.15rem'>"+o.sætn.replace("___","<b>____</b>")+"</p>"+
     "<input class='tekst' id='gæt' placeholder='Skriv ordet, der mangler…' autocomplete='off'>"+
     "<div class='feedback' id='fb'></div><div id='knapper'></div></div>";
